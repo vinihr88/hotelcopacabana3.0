@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <h2>Bem-vindo, {{ usuario }}</h2>
+  <p class="muted">Selecione uma área para gerenciar.</p>
+  <div class="grid-actions">
+    <a class="card-link" href="{{ url_for('funcionarios') }}">👥 Funcionários</a>
+    <a class="card-link" href="{{ url_for('fornecedores') }}">🚚 Fornecedores</a>
+    <a class="card-link" href="{{ url_for('produtos') }}">📦 Produtos</a>
+  </div>
+</div>
+{% endblock %}

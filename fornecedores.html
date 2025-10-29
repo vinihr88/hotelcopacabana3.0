@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Fornecedores</h2>
+<form method="POST" action="{{ url_for('add_fornecedor') }}" class="form-grid">
+  <input name="nome" placeholder="Nome" required>
+  <input name="produto_fornecido" placeholder="Produto fornecido" required>
+  <input name="valor_pago" placeholder="Valor pago" type="number" step="0.01" required>
+  <input name="data_pagamento" placeholder="Data pagamento (AAAA-MM-DD)" required>
+  <button type="submit" class="btn-primary">Adicionar</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Nome</th><th>Produto</th><th>Valor Pago</th><th>Data</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+  {% for f in fornecedores %}
+    <tr>
+      <td>{{ f.id }}</td>
+      <td>{{ f.nome }}</td>
+      <td>{{ f.produto_fornecido }}</td>
+      <td>R$ {{ '%.2f'|format(f.valor_pago) }}</td>
+      <td>{{ f.data_pagamento }}</td>
+      <td><a class="btn-danger" href="{{ url_for('del_fornecedor', id=f.id) }}">Excluir</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Funcionários</h2>
+<form method="POST" action="{{ url_for('add_funcionario') }}" class="form-grid">
+  <input name="nome" placeholder="Nome" required>
+  <input name="cargo" placeholder="Cargo" required>
+  <input name="salario" placeholder="Salário" type="number" step="0.01" required>
+  <input name="turno" placeholder="Turno" required>
+  <button type="submit" class="btn-primary">Adicionar</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Nome</th><th>Cargo</th><th>Salário</th><th>Turno</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+  {% for f in funcionarios %}
+    <tr>
+      <td>{{ f.id }}</td>
+      <td>{{ f.nome }}</td>
+      <td>{{ f.cargo }}</td>
+      <td>R$ {{ '%.2f'|format(f.salario) }}</td>
+      <td>{{ f.turno }}</td>
+      <td><a class="btn-danger" href="{{ url_for('del_funcionario', id=f.id) }}">Excluir</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
